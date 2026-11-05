@@ -22,6 +22,8 @@ templates can be stored both on disk, or in the cluster
 
 `oc get template postgresql-ephemeral -o yaml -n openshift`
 
+See [2-template](./2-template) and [2-template.yaml](./2-template.yaml)for examples
+
 ### Use Template
 
 `oc new-app --template postgresql-ephemeral -p POSTGRESQL_USER=my-user`

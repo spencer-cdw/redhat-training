@@ -63,12 +63,42 @@ cards:
       file: 2-packaged-apps.md
       heading: Templates
 
+  - id: get-template-as-yaml
+    type: terminal
+    question: How do you get the template named foobar from the system template catalog and output it as YAML?
+    answer: oc get template foobar -n openshift -o yaml
+    hints:
+      - Make sure to select the right namespace.
+      - Make sure to select the right output format.
+      - Use openshift as the namespace value, not as the output format.
+      - -o yaml
+      - oc get template
+    source:
+      file: 2-packaged-apps.md
+      heading: Templates
+
+  - id: create-template-in-current-project
+    type: terminal
+    question: What command uploads your own template from foobar.yaml into the current project?
+    answer: oc create -f foobar.yaml
+    source:
+      file: 2-packaged-apps.md
+      heading: Manage own templates
+
   - id: view-template-information
     type: terminal
     question: Which OpenShift CLI command is used to process a template and view its information?
     answer: oc process
     hints:
       - oc has a command to "render" a template.
+    source:
+      file: 2-packaged-apps.md
+      heading: Templates
+
+  - id: view-template-parameters
+    type: terminal
+    question: What command shows only the parameters for the template foobar in the openshift namespace?
+    answer: oc process --parameters foobar -n openshift
     source:
       file: 2-packaged-apps.md
       heading: Templates
@@ -98,6 +128,30 @@ cards:
       file: 2-packaged-apps.md
       heading: Deploy from Template
 
+  - id: process-template-file-as-yaml
+    type: terminal
+    question: How do you process the template in a file named foobar.yaml and output the generated resources as YAML?
+    answer: oc process -f foobar.yaml -o yaml
+    hints:
+      - The output defaults to JSON. How can you force it to output YAML?
+    source:
+      file: 2-packaged-apps.md
+      heading: Templates
+
+  - id: diff-processed-template
+    type: terminal
+    question: What command processes the built-in template named foobar with its default parameters and pipes the generated YAML to show what would change?
+    answer: oc process foobar -o yaml | oc diff -f -
+    hints:
+      - Pipe the processed output to oc diff.
+      - oc diff -f needs a value that tells it to read from standard input.
+      - oc process defaults to JSON output. How can you select YAML?
+      - -o yaml
+      - oc diff -f -
+    source:
+      file: labs/2-packaged.templates.md
+      heading: From file
+
   - id: inspect-checked-out-git-version
     type: terminal
     question: In the declarative-kustomize lab, what command displays the commit and changes after you check out a new version?
@@ -108,3 +162,220 @@ cards:
     source:
       file: labs/1-declarative-kustomize.md
       heading: Deploy v1.1.1
+
+  - id: ch03-remove-htpasswd-user
+    type: terminal
+    question: What command removes the analyst account from an HTPasswd file at ~/foobar?
+    answer: htpasswd -D ~/foobar analyst
+    hints:
+      - Use the htpasswd utility with its delete option.
+      - Delete is -D, followed by the file path and username.
+    source:
+      file: reviews/ch03s05 - Red Hat OpenShift Administration II_ Configuring a Production Cluster - Red Hat Learning.pdf
+      heading: "Lab: Configure Authentication and Authorization"
+
+  - id: ch03-create-htpasswd-secret
+    type: terminal
+    question: How do you create the auth-review secret from ~/foobar in the openshift-config namespace, using the key htpasswd?
+    answer: oc create secret generic auth-review --from-file htpasswd=~/foobar -n openshift-config
+    accepted_answers:
+      - oc create secret generic auth-review -n openshift-config --from-file htpasswd=~/foobar
+    hints:
+      - oc create s_____ g______ ________ -n ________ --from-file ______=______
+      - Create a generic secret from a file.
+      - The file key is htpasswd; use -n to select openshift-config.
+    source:
+      file: reviews/ch03s05 - Red Hat OpenShift Administration II_ Configuring a Production Cluster - Red Hat Learning.pdf
+      heading: Configure the HTPasswd identity provider
+
+  - id: ch03-export-oauth-resource
+    type: terminal
+    question: What command saves the current cluster OAuth resource as foobar.yaml?
+    answer: oc get oauth cluster -o yaml > foobar.yaml
+    hints:
+      - oc get
+      - oc get oauth
+      - Retrieve the cluster-scoped OAuth resource.
+      - Be sure to get as yaml
+      - Redirect YAML output to foobar.yaml.
+    source:
+      file: reviews/ch03s05 - Red Hat OpenShift Administration II_ Configuring a Production Cluster - Red Hat Learning.pdf
+      heading: Configure the HTPasswd identity provider
+
+  - id: ch03-htpasswd-provider-fields
+    type: multi_select
+    question: When adding an HTPasswd identity provider to the OAuth resource, which fields belong together in its provider entry? Select all four.
+    options:
+      - text: htpasswd
+        correct: true
+      - text: mappingMethod
+        correct: true
+      - text: name
+        correct: true
+      - text: type
+        correct: true
+      - text: metadata
+        correct: false
+      - text: identityProviders
+        correct: false
+      - text: ldap
+        correct: false
+    explanation: The HTPasswd provider entry contains its file reference, mapping method, name, and provider type.
+    source:
+      file: reviews/ch03s05 - Red Hat OpenShift Administration II_ Configuring a Production Cluster - Red Hat Learning.pdf
+      heading: Configure the HTPasswd identity provider
+
+  - id: ch03-apply-oauth-file
+    type: terminal
+    question: You edited the cluster OAuth resource in foobar.yaml. Which command applies the file?
+    answer: oc replace -f foobar.yaml
+    hints:
+      - This updates an existing cluster resource from a file.
+      - Use oc replace with the file option.
+      - oc replace -f foobar.yaml
+    source:
+      file: reviews/ch03s05 - Red Hat OpenShift Administration II_ Configuring a Production Cluster - Red Hat Learning.pdf
+      heading: Apply the customized OAuth resource
+
+
+  - id: ch03-grant-cluster-admin
+    type: terminal
+    question: What command grants the cluster-admin role to the user new_admin?
+    answer: oc adm policy add-cluster-role-to-user cluster-admin new_admin
+    hints:
+      - add-cluster-role-to-user
+      - add-cluster-role-to-user cluster-admin
+      - oc adm
+      - oc adm policy
+      - This is a cluster-wide role assignment, not a project role binding.
+      - Use oc adm policy with add-cluster-role-to-user.
+    source:
+      file: reviews/ch03s05 - Red Hat OpenShift Administration II_ Configuring a Production Cluster - Red Hat Learning.pdf
+      heading: Assign cluster administration rights
+
+  - id: ch03-create-managers-group
+    type: terminal
+    question: Which command creates an OpenShift group named managers?
+    answer: oc adm groups new managers
+    hints:
+      - Use the administrative groups subcommand.
+      - The operation is new, followed by the group name.
+    source:
+      file: reviews/ch03s05 - Red Hat OpenShift Administration II_ Configuring a Production Cluster - Red Hat Learning.pdf
+      heading: Create groups and add users to groups
+
+  - id: ch03-add-user-to-group
+    type: terminal
+    question: What command adds the leader user to the managers group?
+    answer: oc adm groups add-users managers leader
+    hints:
+      - add-users
+      - oc adm groups
+      - Specify the group before the user.
+      - Use oc adm groups add-users.
+    source:
+      file: reviews/ch03s05 - Red Hat OpenShift Administration II_ Configuring a Production Cluster - Red Hat Learning.pdf
+      heading: Create groups and add users to groups
+
+  - id: ch03-project-creator-admin
+    type: terminal
+    question: In the lab, what project role is automatically assigned to the user who creates a project?
+    answer: admin
+    hints:
+      - This role allows administration within the newly created project.
+      - It is the project-scoped admin role.
+    source:
+      file: reviews/ch03s05 - Red Hat OpenShift Administration II_ Configuring a Production Cluster - Red Hat Learning.pdf
+      heading: Create the auth-review project
+
+  - id: ch03-grant-edit-to-group
+    type: terminal
+    question: In the current project, what command grants the edit role to the developers group?
+    answer: oc policy add-role-to-group edit developers
+    hints:
+      - oc policy --help
+      - add-role-to-group
+      - This is a project role binding for a group.
+      - Use oc policy add-role-to-group, followed by the role and group.
+    source:
+      file: reviews/ch03s05 - Red Hat OpenShift Administration II_ Configuring a Production Cluster - Red Hat Learning.pdf
+      heading: Grant edit privileges to the developers group
+
+  - id: ch03-grant-view-to-group
+    type: terminal
+    question: In the current project, what command grants the view role to the qa group?
+    answer: oc policy add-role-to-group view qa
+    hints:
+      - oc policy --help
+      - add-role-to-group
+      - This is a project role binding for a group.
+      - Use the read-only view role with oc policy add-role-to-group.
+    source:
+      file: reviews/ch03s05 - Red Hat OpenShift Administration II_ Configuring a Production Cluster - Red Hat Learning.pdf
+      heading: Grant view privileges to the qa group
+
+  - id: ch03-verify-cluster-admin
+    type: terminal
+    question: Which command does the lab use to verify that new_admin can access cluster nodes?
+    answer: oc get nodes
+    hints:
+      - Nodes are cluster-scoped resources.
+      - Try listing nodes with oc get.
+    source:
+      file: reviews/ch03s05 - Red Hat OpenShift Administration II_ Configuring a Production Cluster - Red Hat Learning.pdf
+      heading: Verify cluster administration privileges
+
+
+  - id: ch04-enable-ca-injection
+    type: multi_select
+    question: Which annotation key enables injection of the OpenShift service CA bundle into a ConfigMap? Select one.
+    options:
+      - text: service.beta.openshift.io/inject-cabundle
+        correct: true
+      - text: service.beta.openshift.io/serving-cert-secret-name
+        correct: false
+      - text: service.alpha.openshift.io/inject-cabundle
+        correct: false
+      - text: service.beta.openshift.io/inject-service-ca
+        correct: false
+      - text: service.openshift.io/inject-cabundle
+        correct: false
+    hints:
+      - Add it to the ConfigMap metadata.
+      - Its value is the string true.
+    source:
+      file: reviews/ch04s07 - Red Hat OpenShift Administration II_ Configuring a Production Cluster - Red Hat Learning.pdf
+      heading: Inject the internal service CA
+
+  - id: ch04-apply-stock-service
+    type: terminal
+    question: You updated a Service manifest named stock-service.yaml. What command applies it?
+    answer: oc apply -f stock-service.yaml
+    hints:
+      - Apply the manifest from a file.
+      - Use the -f option with the filename.
+    source:
+      file: reviews/ch04s07 - Red Hat OpenShift Administration II_ Configuring a Production Cluster - Red Hat Learning.pdf
+      heading: Apply the stock service changes
+
+
+
+
+  - id: ch04-stock-tls-settings
+    type: multi_select
+    question: Which changes configure the stock microservice to serve TLS? Select all that apply.
+    options:
+      - text: Mount the stock certificate at /etc/pki/stock/
+        correct: true
+      - text: Set TLS_ENABLED to true
+        correct: true
+      - text: Configure liveness and readiness probes to use HTTPS
+        correct: true
+      - text: Set STOCK_URL to an http URL
+        correct: false
+      - text: Store the service certificate in a ConfigMap
+        correct: false
+    explanation: The stock deployment mounts the generated TLS secret, enables TLS, and updates both probes to HTTPS.
+    source:
+      file: reviews/ch04s07 - Red Hat OpenShift Administration II_ Configuring a Production Cluster - Red Hat Learning.pdf
+      heading: Configure TLS on the stock microservice

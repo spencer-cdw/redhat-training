@@ -17,19 +17,20 @@ Collection of notes from the RedHat Training courses.
 
 A dependency-free static flashcard site lives in the repository root. Choose a
 training path with the left/right arrow keys, then press Enter. OpenShift offers
-DO156-4.18 and DO280-v4.22. DO280 questions live in
+DO88, DO156-4.18, and DO280-v4.22. DO280 questions live in
 [`openshift/do280-v4.22/flashcards.yaml`](./openshift/do280-v4.22/flashcards.yaml)
-and are shuffled when a study session starts. AAP and DO156 are placeholders
-until their decks are added.
+and are shuffled when a study session starts. Ansible and Red Hat
+Administration currently show a course menu or placeholder until their decks
+are added; DO156 also has no deck yet.
 
 Cards use either `terminal` (type a command and press Enter) or `multi_select`
 (use the arrow keys and Space to select, then Enter to check). Optional hints
 appear below the answer controls and are revealed with the arrow keys and
 Space. Incorrect answers can be retried; after three misses, a “Show answer”
-button becomes available. The repository
-[`flashcard-author` skill](./.github/skills/flashcard-author/SKILL.md) drafts
-additional questions from course notes into a reviewable file; it never
-automatically changes the published deck.
+button becomes available. All DO280 cards, including their source references,
+are maintained together in the course's `flashcards.yaml`. The repository
+[`flashcard-author` skill](./.github/skills/flashcard-author/SKILL.md) adds
+course-grounded questions to that file.
 
 Build and validate the YAML deck, then serve the generated static site locally:
 
@@ -39,6 +40,4 @@ python3 -m http.server 8000 --directory _site
 ```
 
 Then open <http://localhost:8000>. GitHub Actions runs the same build and deploys
-the generated site to GitHub Pages. Use the repository's `flashcard-author`
-skill to draft additional questions from course notes into a reviewable
-`flashcards.draft.yaml`; review drafts before adding them to the curated deck.
+the generated site to GitHub Pages.

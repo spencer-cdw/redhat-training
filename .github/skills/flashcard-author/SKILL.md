@@ -6,7 +6,7 @@ argument-hint: "Course folder and optional topic"
 
 # Course Flashcard Author
 
-Create accurate, varied flashcard drafts from the training notes in this repository. The curated course deck is human-reviewed content: never silently replace or append to it.
+Create accurate, varied flashcards from the training notes in this repository. Keep each course's cards together in its single `flashcards.yaml` file. Never replace existing cards unless explicitly requested.
 
 ## Workflow
 
@@ -17,9 +17,9 @@ Create accurate, varied flashcard drafts from the training notes in this reposit
 5. Draft a useful mix of `terminal` and `multi_select` questions where the source material supports them. Prefer practical scenarios and plausible distractors over trivia.
 6. Add one or two progressively revealing hints when useful. Hints should guide recall without giving away the answer.
 7. Include a `source.file` path relative to the course folder and a `source.heading` identifying the relevant section for every card.
-8. Write proposed cards to `<course>/flashcards.draft.yaml`, preserving the existing curated deck. If the user asks for suggestions only, show the proposal in the response instead of writing a file.
-9. Run `ruby scripts/build_site.rb` to validate the curated deck. Do not copy draft cards into the curated deck or claim they pass deck validation unless they have been reviewed and merged by the user.
-10. Summarize the draft count, card types, source notes, and any uncertain facts for human review.
+8. Add new cards to `<course>/flashcards.yaml`, preserving all existing cards. If the user asks for suggestions only, show the proposal in the response instead of writing a file.
+9. Run `ruby scripts/build_site.rb` to validate the course deck.
+10. Summarize the cards added, their types and source notes, and any uncertain facts.
 
 ## Card format
 
